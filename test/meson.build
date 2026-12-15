@@ -77,3 +77,25 @@ test(
         include_directories: '../',
     ),
 )
+
+test(
+    'test_health_collection_utils',
+    executable(
+        'test_health_collection_utils',
+        'test_health_collection_utils.cpp',
+        '../health_metric_collection.cpp',
+        '../health_metric.cpp',
+        '../health_utils.cpp',
+        '../health_metric_config.cpp',
+        dependencies: [
+            gtest_dep,
+            gmock_dep,
+            phosphor_logging_dep,
+            phosphor_dbus_interfaces_dep,
+            sdbusplus_dep,
+            sdeventplus_dep,
+            nlohmann_json_dep,
+        ],
+        include_directories: '../',
+    ),
+)
